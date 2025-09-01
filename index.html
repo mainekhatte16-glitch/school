@@ -5,185 +5,208 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>School Management</title>
   <style>
-    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
-    h1 { color: darkblue; }
-    .hidden { display: none; }
-    form { margin: 20px auto; max-width: 400px; text-align: left; }
-    input, select, button { display: block; width: 100%; margin: 8px 0; padding: 8px; }
-    .btn { background: darkblue; color: white; border: none; cursor: pointer; }
-    .btn:hover { background: navy; }
-    #output { margin-top: 20px; white-space: pre-wrap; text-align: left; }
+    body { font-family: Arial, sans-serif; margin:0; padding:0; text-align:center; background:#f5f5f5; }
+    h1 { font-family: "Brush Script MT", cursive; font-size: 42px; color: darkblue; }
+    .hidden { display:none; }
+    .centerBox { max-width:400px; margin:40px auto; padding:20px; background:white; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+    input, select, button { width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:5px; }
+    .btn { background:darkblue; color:white; border:none; cursor:pointer; font-weight:bold; }
+    .btn:hover { background:navy; }
+    #output { margin-top:20px; white-space:pre-wrap; text-align:left; }
+    .scrollBox { max-height:200px; overflow-y:auto; border:1px solid #ccc; padding:10px; margin-top:10px; background:#fff; }
+    .moduleBtn { margin:10px auto; width:80%; }
+    /* Animation */
+    .animatedText span { opacity:0; display:inline-block; animation: fadeIn 0.6s forwards; }
+    @keyframes fadeIn { to { opacity:1; transform:translateY(0);} from{opacity:0; transform:translateY(20px);} }
   </style>
 </head>
 <body>
-  <h1>School Management</h1>
+
+  <!-- ===== Welcome Page ===== -->
+  <div id="welcomePage">
+    <h1 class="animatedText"></h1>
+    <button class="btn" onclick="gotoLogin()">Continue</button>
+  </div>
 
   <!-- ===== Login Page ===== -->
-  <div id="loginPage">
-    <h2>Login</h2>
-    <form onsubmit="login(event)">
-      <input type="text" id="username" placeholder="Username" required>
-      <input type="password" id="password" placeholder="Password" required>
-      <button class="btn" type="submit">Login</button>
-    </form>
+  <div id="loginPage" class="hidden">
+    <div class="centerBox">
+      <h2>Login</h2>
+      <form onsubmit="login(event)">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button class="btn" type="submit">Login</button>
+      </form>
+    </div>
   </div>
 
   <!-- ===== Dashboard ===== -->
   <div id="dashboard" class="hidden">
     <h2 id="roleTitle"></h2>
-    <button class="btn" onclick="showSection('addStudent')">Add Student</button>
-    <button class="btn" onclick="showSection('addMarks')">Enter Marks</button>
-    <button class="btn" onclick="showSection('editStudent')">Edit Student</button>
-    <button class="btn" onclick="showSection('deleteStudent')">Delete Student</button>
-    <button class="btn" onclick="logout()">Logout</button>
+    <div id="adminModules" class="hidden">
+      <button class="btn moduleBtn" onclick="showSection('studentsModule')">Students Details</button>
+      <button class="btn moduleBtn" onclick="showSection('marksheetModule')">Marksheet</button>
+      <button class="btn moduleBtn" onclick="showSection('admitCardModule')">Admit Card</button>
+    </div>
+    <div id="teacherModules" class="hidden">
+      <button class="btn moduleBtn" onclick="showSection('studentsModule')">Students Details</button>
+    </div>
+    <button class="btn moduleBtn" onclick="logout()">Logout</button>
   </div>
 
-  <!-- ===== Add Student ===== -->
-  <div id="addStudent" class="hidden">
-    <h3>Add New Student</h3>
-    <form onsubmit="addStudent(event)">
-      <input type="text" id="roll" placeholder="Roll No" required>
-      <input type="text" id="srno" placeholder="Sr No" required>
-      <input type="text" id="pen" placeholder="Pen No" required>
-      <input type="text" id="name" placeholder="Student Name" required>
-      <input type="text" id="father" placeholder="Father's Name" required>
-      <input type="text" id="mother" placeholder="Mother's Name" required>
-      <input type="text" id="cls" placeholder="Class" required>
-      <button class="btn" type="submit">Save Student</button>
+  <!-- ===== Students Details Module ===== -->
+  <div id="studentsModule" class="hidden">
+    <h3>Students Details</h3>
+    <select id="classSelect">
+      <option value="">Select Class</option>
+      <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+      <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+      <option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option>
+    </select>
+
+    <!-- Add Student Form -->
+    <div class="centerBox">
+      <h4>Add Student</h4>
+      <form onsubmit="addStudent(event)">
+        <input type="text" id="roll" placeholder="Roll No" required>
+        <input type="text" id="srno" placeholder="Sr No" required>
+        <input type="text" id="pen" placeholder="Pen No" required>
+        <input type="text" id="name" placeholder="Student Name" required>
+        <input type="text" id="father" placeholder="Father's Name" required>
+        <input type="text" id="mother" placeholder="Mother's Name" required>
+        <button class="btn" type="submit">Save Student</button>
+      </form>
+    </div>
+
+    <!-- Marks Entry -->
+    <div class="centerBox">
+      <h4>Enter Marks</h4>
+      <form onsubmit="addMarks(event)">
+        <input type="text" id="marksRoll" placeholder="Roll No" required>
+        <select id="term" required>
+          <option value="">Select Term</option>
+          <option>Term 1</option>
+          <option>Term 2</option>
+          <option>Term 3</option>
+          <option>Term 4</option>
+        </select>
+        <input type="number" id="m1" placeholder="Hindi">
+        <input type="number" id="m2" placeholder="English">
+        <input type="number" id="m3" placeholder="Maths">
+        <input type="number" id="m4" placeholder="Science">
+        <input type="number" id="m5" placeholder="SST">
+        <input type="number" id="m6" placeholder="GK">
+        <input type="number" id="m7" placeholder="Computer">
+        <input type="number" id="m8" placeholder="Drawing">
+        <button class="btn" type="submit">Save Marks</button>
+      </form>
+    </div>
+
+    <!-- Student List -->
+    <h4>View Added Students</h4>
+    <div class="scrollBox" id="studentList">No students yet.</div>
+  </div>
+
+  <!-- ===== Marksheet Module ===== -->
+  <div id="marksheetModule" class="hidden">
+    <h3>Marksheet (Demo)</h3>
+    <form onsubmit="viewMarksheet(event)">
+      <input type="text" id="msRoll" placeholder="Roll No" required>
+      <input type="text" id="msClass" placeholder="Class" required>
+      <button class="btn" type="submit">Show Marksheet</button>
     </form>
+    <div id="marksheetResult"></div>
   </div>
 
-  <!-- ===== Enter Marks ===== -->
-  <div id="addMarks" class="hidden">
-    <h3>Enter Marks</h3>
-    <form onsubmit="addMarks(event)">
-      <input type="text" id="marksRoll" placeholder="Roll No" required>
-      <select id="term" required>
-        <option value="">Select Term</option>
-        <option>Term 1</option>
-        <option>Term 2</option>
-        <option>Term 3</option>
-        <option>Term 4</option>
-      </select>
-      <input type="number" id="m1" placeholder="Subject 1">
-      <input type="number" id="m2" placeholder="Subject 2">
-      <input type="number" id="m3" placeholder="Subject 3">
-      <input type="number" id="m4" placeholder="Subject 4">
-      <input type="number" id="m5" placeholder="Subject 5">
-      <input type="number" id="m6" placeholder="Subject 6">
-      <input type="number" id="m7" placeholder="Subject 7">
-      <input type="number" id="m8" placeholder="Subject 8">
-      <button class="btn" type="submit">Save Marks</button>
+  <!-- ===== Admit Card Module ===== -->
+  <div id="admitCardModule" class="hidden">
+    <h3>Admit Card (Demo)</h3>
+    <form onsubmit="viewAdmit(event)">
+      <input type="text" id="adRoll" placeholder="Roll No" required>
+      <input type="text" id="adClass" placeholder="Class" required>
+      <button class="btn" type="submit">Show Admit Card</button>
     </form>
+    <div id="admitResult"></div>
   </div>
 
-  <!-- ===== Edit Student ===== -->
-  <div id="editStudent" class="hidden">
-    <h3>Edit Student</h3>
-    <form onsubmit="editStudent(event)">
-      <input type="text" id="editRoll" placeholder="Roll No" required>
-      <input type="text" id="editSrno" placeholder="Sr No">
-      <input type="text" id="editPen" placeholder="Pen No">
-      <input type="text" id="editName" placeholder="Student Name">
-      <input type="text" id="editFather" placeholder="Father's Name">
-      <input type="text" id="editMother" placeholder="Mother's Name">
-      <input type="text" id="editCls" placeholder="Class">
-      <button class="btn" type="submit">Update</button>
-    </form>
-  </div>
-
-  <!-- ===== Delete Student ===== -->
-  <div id="deleteStudent" class="hidden">
-    <h3>Delete Student</h3>
-    <form onsubmit="deleteStudent(event)">
-      <input type="text" id="deleteRoll" placeholder="Roll No" required>
-      <button class="btn" type="submit">Delete</button>
-    </form>
-  </div>
-
-  <!-- ===== Output ===== -->
   <div id="output"></div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaLsufjoaxH80DLykEvXLEURk0pKTefYhpF9rgnXsTxV9xg7IRSlex9DGqro4b8h15/exec";
 
-    // ---- Login ----
-    function login(e) {
+    // ==== Welcome Animation ====
+    const welcomeText = "Welcome to School";
+    const animatedDiv = document.querySelector(".animatedText");
+    [...welcomeText.split(" ")].forEach((word,i)=>{
+      let span=document.createElement("span");
+      span.textContent=word+" ";
+      span.style.animationDelay=`${i*0.6}s`;
+      animatedDiv.appendChild(span);
+    });
+    function gotoLogin(){document.getElementById("welcomePage").classList.add("hidden");document.getElementById("loginPage").classList.remove("hidden");}
+
+    // ==== Login ====
+    function login(e){
       e.preventDefault();
-      const u = document.getElementById("username").value;
-      const p = document.getElementById("password").value;
-      if (u === "admin" && p === "admin123") {
+      const u=username.value, p=password.value;
+      if(u==="admin"&&p==="admin123"){
         document.getElementById("loginPage").classList.add("hidden");
-        document.getElementById("dashboard").classList.remove("hidden");
-        document.getElementById("roleTitle").innerText = "Admin Dashboard";
-      } else if (u === "teacher" && p === "teacher123") {
+        dashboard.classList.remove("hidden");
+        roleTitle.innerText="Admin Dashboard";
+        adminModules.classList.remove("hidden");
+      }else if(u==="teacher"&&p==="teacher123"){
         document.getElementById("loginPage").classList.add("hidden");
-        document.getElementById("dashboard").classList.remove("hidden");
-        document.getElementById("roleTitle").innerText = "Teacher Dashboard";
-      } else {
-        alert("Invalid Login");
-      }
+        dashboard.classList.remove("hidden");
+        roleTitle.innerText="Teacher Dashboard";
+        teacherModules.classList.remove("hidden");
+      }else{alert("Invalid Login");}
     }
-
-    function logout() {
-      document.getElementById("dashboard").classList.add("hidden");
-      document.getElementById("addStudent").classList.add("hidden");
-      document.getElementById("addMarks").classList.add("hidden");
-      document.getElementById("editStudent").classList.add("hidden");
-      document.getElementById("deleteStudent").classList.add("hidden");
-      document.getElementById("loginPage").classList.remove("hidden");
+    function logout(){
+      dashboard.classList.add("hidden");
+      adminModules.classList.add("hidden");
+      teacherModules.classList.add("hidden");
+      studentsModule.classList.add("hidden");
+      marksheetModule.classList.add("hidden");
+      admitCardModule.classList.add("hidden");
+      loginPage.classList.remove("hidden");
     }
-
-    function showSection(id) {
-      document.getElementById("addStudent").classList.add("hidden");
-      document.getElementById("addMarks").classList.add("hidden");
-      document.getElementById("editStudent").classList.add("hidden");
-      document.getElementById("deleteStudent").classList.add("hidden");
+    function showSection(id){
+      studentsModule.classList.add("hidden");
+      marksheetModule.classList.add("hidden");
+      admitCardModule.classList.add("hidden");
       document.getElementById(id).classList.remove("hidden");
     }
 
-    // ---- Backend Calls ----
-    async function addStudent(e) {
+    // ==== Add Student ====
+    async function addStudent(e){
       e.preventDefault();
-      let data = {
-        action: "addStudent",
-        roll: roll.value, srno: srno.value, pen: pen.value,
-        name: name.value, father: father.value, mother: mother.value, cls: cls.value
-      };
+      let data={action:"addStudent", roll:roll.value, srno:srno.value, pen:pen.value, name:name.value, father:father.value, mother:mother.value, cls:classSelect.value};
       postData(data);
     }
-
-    async function addMarks(e) {
+    // ==== Add Marks ====
+    async function addMarks(e){
       e.preventDefault();
-      let marks = [m1.value, m2.value, m3.value, m4.value, m5.value, m6.value, m7.value, m8.value];
-      let data = { action: "addMarks", roll: marksRoll.value, term: term.value, marks: marks };
+      let marks=[m1.value,m2.value,m3.value,m4.value,m5.value,m6.value,m7.value,m8.value];
+      let data={action:"addMarks", roll:marksRoll.value, term:term.value, marks:marks};
       postData(data);
     }
-
-    async function editStudent(e) {
+    // ==== Marksheet Demo ====
+    function viewMarksheet(e){
       e.preventDefault();
-      let data = {
-        action: "editStudent",
-        roll: editRoll.value, srno: editSrno.value, pen: editPen.value,
-        name: editName.value, father: editFather.value,
-        mother: editMother.value, cls: editCls.value
-      };
-      postData(data);
+      marksheetResult.innerHTML=`Demo Marksheet for Roll ${msRoll.value}, Class ${msClass.value}`;
+    }
+    // ==== Admit Demo ====
+    function viewAdmit(e){
+      e.preventDefault();
+      admitResult.innerHTML=`Demo Admit Card for Roll ${adRoll.value}, Class ${adClass.value}`;
     }
 
-    async function deleteStudent(e) {
-      e.preventDefault();
-      let data = { action: "deleteStudent", roll: deleteRoll.value };
-      postData(data);
-    }
-
-    async function postData(data) {
-      document.getElementById("output").innerText = "⏳ Processing...";
-      let res = await fetch(SCRIPT_URL, {
-        method: "POST", body: JSON.stringify(data)
-      });
-      let text = await res.text();
-      document.getElementById("output").innerText = text;
+    // ==== Post Data ====
+    async function postData(data){
+      output.innerText="⏳ Processing...";
+      let res=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(data)});
+      let text=await res.text();
+      output.innerText=text;
     }
   </script>
 </body>
